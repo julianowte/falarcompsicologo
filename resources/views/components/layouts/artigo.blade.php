@@ -1,7 +1,7 @@
 @props(['slug'])
 
 @php
-    $pagina = config('paginas.'.$slug);
+    $pagina = \App\Support\Site::pagina($slug);
     $url = route('paginas.'.$slug);
     $psicologo = config('site.psicologo');
     $atualizadoEm = config('site.atualizado_em');
@@ -16,7 +16,7 @@
         'name' => $pagina['h1'],
         'headline' => $pagina['h1'],
         'description' => $pagina['descricao'],
-        'inLanguage' => 'pt',
+        'inLanguage' => \App\Support\Site::idiomaHtml(),
         'isPartOf' => ['@id' => url('/').'#website'],
         'breadcrumb' => ['@id' => $url.'#trilha'],
         'author' => ['@id' => $idPsicologo],
@@ -49,8 +49,8 @@
         ],
     ];
 
-    $relacionados = collect($pagina['relacionados'] ?? [])->mapWithKeys(fn (string $relacionado) => [$relacionado => config('paginas.'.$relacionado)]);
-    $mesmoGrupo = collect(config('paginas'))->where('grupo', $pagina['grupo']);
+    $relacionados = collect($pagina['relacionados'] ?? [])->mapWithKeys(fn (string $relacionado) => [$relacionado => \App\Support\Site::pagina($relacionado)]);
+    $mesmoGrupo = \App\Support\Site::paginas()->where('grupo', $pagina['grupo']);
     $tituloCompleto = str_contains($pagina['titulo'], $psicologo['nome_publico'])
         ? $pagina['titulo']
         : $pagina['titulo'].' | '.$psicologo['nome_publico'];
@@ -84,7 +84,7 @@
                     <div class="mt-8 flex items-center gap-4">
                         <img src="{{ asset('assets/fotos/erik-dos-santos-felizardo-480.webp') }}" alt="" width="52" height="52" class="size-13 shrink-0 rounded-full object-cover object-top ring-2 ring-salvia-claro">
                         <p class="text-sm leading-[22px] text-texto-suave">
-                            {{ $ehConteudoDeSaude ? 'Escrito e revisto por' : 'Por' }}
+                            {{ $ehConteudoDeSaude ? __('Escrito e revisado por') : 'Por' }}
                             <a href="{{ route('paginas.quem-e-erik-felizardo-psicologo-em-portugal-e-brasil') }}" class="font-bold text-tinta hover:text-salvia-escuro">{{ $psicologo['nome_publico'] }}</a>,
                             {{ mb_strtolower($psicologo['titulo']) }} · {{ $psicologo['registro'] }}<br>
                             Atualizado em <time datetime="{{ $atualizadoEm }}">{{ \Illuminate\Support\Carbon::parse($atualizadoEm)->format('d/m/Y') }}</time>
@@ -123,7 +123,7 @@
                                 <p class="mt-1 text-sm leading-5 text-texto-suave">{{ $psicologo['titulo'] }}</p>
                             </div>
                         </div>
-                        <p class="mt-5 text-[15px] leading-6">Quer conversar sobre isto? O primeiro contacto é feito pelo WhatsApp, sem compromisso.</p>
+                        <p class="mt-5 text-[15px] leading-6">{{ __('Quer conversar sobre isso? O primeiro contato é feito pelo WhatsApp, sem compromisso.') }}</p>
                         <x-botao-whatsapp class="mt-5 w-full !px-5 text-[15px]" />
                     </div>
 
@@ -144,7 +144,7 @@
         @if ($relacionados->isNotEmpty())
             <section class="secao" aria-labelledby="leia-tambem">
                 <div class="conteudo">
-                    <p class="rotulo">Continue a ler</p>
+                    <p class="rotulo">{{ __('Continue lendo') }}</p>
                     <h2 id="leia-tambem" class="titulo-secao mt-4">Leia também</h2>
                     <ul class="mt-10 grid gap-6 md:grid-cols-3">
                         @foreach ($relacionados as $relacionadoSlug => $relacionado)

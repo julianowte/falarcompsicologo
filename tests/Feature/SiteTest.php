@@ -11,7 +11,7 @@ class SiteTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('<html lang="pt">', false)
+            ->assertSee('<html lang="pt-BR">', false)
             ->assertSee('<link rel="canonical" href="'.route('inicio').'">', false)
             ->assertSee('<meta name="description"', false)
             ->assertSee('<meta property="og:image" content="'.asset('android-icon-192x192.png').'">', false)
@@ -37,7 +37,7 @@ class SiteTest extends TestCase
             ->assertOk()
             ->assertSee('<title>Erik Felizardo · Psicólogo e Neuropsicólogo em Portugal e no Brasil</title>', false)
             ->assertSee('"areaServed":[{"@type":"Country","name":"Portugal"},{"@type":"Country","name":"Brasil"}]', false)
-            ->assertSee('<meta property="og:locale:alternate" content="pt_BR">', false)
+            ->assertSee('<meta property="og:locale:alternate" content="pt_PT">', false)
             ->assertSee('Para quem vive em Portugal')
             ->assertSee('Para quem vive no Brasil')
             ->assertSee('808 24 24 24')

@@ -26,7 +26,7 @@
     <h2>Como decorre o processo?</h2>
     <ol>
         <li><strong>Entrevista inicial</strong>: recolha da história clínica, do desenvolvimento e das queixas atuais, com a pessoa e, quando adequado, com a família;</li>
-        <li><strong>Aplicação de testes</strong>: instrumentos padronizados e validados, aplicados em uma ou mais sessões, adaptados à idade e às características da pessoa;</li>
+        <li><strong>Aplicação de testes</strong>: instrumentos padronizados e validados, aplicados numa ou mais sessões, adaptados à idade e às características da pessoa;</li>
         <li><strong>Análise e integração</strong>: os resultados são interpretados em conjunto com a história e a observação clínica;</li>
         <li><strong>Relatório e devolução</strong>: os resultados são explicados de forma clara, com recomendações práticas para a pessoa, a família, a escola ou outros profissionais.</li>
     </ol>

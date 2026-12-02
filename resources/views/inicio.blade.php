@@ -8,8 +8,8 @@
             '@id' => $url.'#pagina',
             'url' => $url,
             'name' => $psicologo['nome_publico'].' · Psicólogo e Neuropsicólogo em Portugal e no Brasil',
-            'description' => config('site.descricao'),
-            'inLanguage' => 'pt',
+            'description' => __(config('site.descricao')),
+            'inLanguage' => \App\Support\Site::idiomaHtml(),
             'isPartOf' => ['@id' => url('/').'#website'],
             'about' => ['@id' => url('/').'#consultorio'],
             'dateModified' => config('site.atualizado_em'),
@@ -19,8 +19,8 @@
             '@id' => $url.'#duvidas',
             'mainEntity' => collect(config('site.duvidas'))->map(fn (array $duvida) => [
                 '@type' => 'Question',
-                'name' => $duvida['pergunta'],
-                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $duvida['resposta']],
+                'name' => __($duvida['pergunta']),
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => __($duvida['resposta'])],
             ])->all(),
         ],
         [
@@ -30,8 +30,8 @@
             'step' => collect(config('site.etapas'))->values()->map(fn (array $etapa, int $indice) => [
                 '@type' => 'HowToStep',
                 'position' => $indice + 1,
-                'name' => $etapa['titulo'],
-                'text' => $etapa['texto'],
+                'name' => __($etapa['titulo']),
+                'text' => __($etapa['texto']),
             ])->all(),
         ],
     ];
@@ -48,13 +48,13 @@
             <div>
                 <p class="rotulo">{{ $psicologo['titulo'] }} · Atendimento em português, sem fronteiras</p>
                 <h1 class="mt-5 font-display text-[34px] leading-10 font-medium tracking-[-0.01em] text-balance sm:text-5xl sm:leading-[54px] lg:text-[52px] lg:leading-[58px]">
-                    Você não precisa passar por isso <em class="font-normal text-salvia-escuro">sozinho</em>.
+                    {{ __('Você não precisa passar por isso') }} <em class="font-normal text-salvia-escuro">sozinho</em>.
                 </h1>
-                <p class="corpo-grande mt-6 max-w-xl">
-                    Sou {{ $psicologo['nome'] }}, psicólogo e neuropsicólogo. Acompanho pessoas de diferentes idades, oferecendo atendimento psicológico <strong class="font-bold text-tinta">online</strong> para brasileiros, portugueses e todos os falantes da língua portuguesa, onde quer que estejam no mundo.
+                <p class="corpo-grande mt-6 max-w-xl [&_strong]:font-bold [&_strong]:text-tinta">
+                    {!! __('Sou :nome, psicólogo e neuropsicólogo. Acompanho pessoas de diferentes idades, oferecendo atendimento psicológico <strong>online</strong> para brasileiros, portugueses e todos os falantes da língua portuguesa, onde quer que estejam no mundo.', ['nome' => e($psicologo['nome'])]) !!}
                 </p>
-                <p class="corpo-grande mt-4 max-w-xl">
-                    Também realizo atendimentos <strong class="font-bold text-tinta">presenciais em Portugal</strong>, sempre em um espaço seguro, acolhedor e sigiloso.
+                <p class="corpo-grande mt-4 max-w-xl [&_strong]:font-bold [&_strong]:text-tinta">
+                    {!! __('Também realizo atendimentos <strong>presenciais em Portugal</strong>, sempre em um espaço seguro, acolhedor e sigiloso.') !!}
                 </p>
                 <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
                     <x-botao-whatsapp />
@@ -76,7 +76,7 @@
 
                 <picture class="relative block overflow-hidden rounded-marca">
                     <source type="image/webp" srcset="{{ asset('assets/fotos/erik-dos-santos-felizardo-480.webp') }} 480w, {{ asset('assets/fotos/erik-dos-santos-felizardo-800.webp') }} 800w, {{ asset('assets/fotos/erik-dos-santos-felizardo-1145.webp') }} 1145w" sizes="(min-width: 1024px) 520px, (min-width: 448px) 448px, 92vw">
-                    <img src="{{ asset('assets/fotos/erik-dos-santos-felizardo-800.jpg') }}" alt="Foto do psicólogo {{ $psicologo['nome_completo'] }} sorrindo, de blazer azul, em seu consultório" width="800" height="960" fetchpriority="high" class="aspect-[5/6] w-full object-cover">
+                    <img src="{{ asset('assets/fotos/erik-dos-santos-felizardo-800.jpg') }}" alt="{{ __('Foto do psicólogo :nome sorrindo, de blazer azul, em seu consultório', ['nome' => $psicologo['nome_completo']]) }}" width="800" height="960" fetchpriority="high" class="aspect-[5/6] w-full object-cover">
                 </picture>
 
                 <figcaption class="absolute bottom-0 -left-2 flex max-w-[85%] items-center gap-4 rounded-marca bg-white p-4 pr-6 ring-1 ring-borda sm:-left-6 sm:p-5 sm:pr-7">
@@ -106,23 +106,23 @@
                     @endforeach
                 </ul>
                 <a href="{{ route('paginas.quem-e-erik-felizardo-psicologo-em-portugal-e-brasil') }}" class="mt-8 inline-flex items-center gap-2 font-bold text-salvia-escuro hover:underline">
-                    Conheça o meu percurso <x-icone nome="seta-direita" class="size-5" />
+                    {{ __('Conheça minha trajetória') }} <x-icone nome="seta-direita" class="size-5" />
                 </a>
             </div>
 
             <ul class="grid content-start gap-4 sm:grid-cols-2">
                 @foreach ([
                     ['terapia-individual', 'Psicoterapia com TCC', 'Abordagem estruturada e com evidência científica.', 'terapia-cognitivo-comportamental-tcc'],
-                    ['criancas-adolescentes', 'Autismo e PHDA', 'Intervenção no neurodesenvolvimento, com base em ABA.', 'o-que-e-aba'],
+                    ['criancas-adolescentes', 'Autismo e TDAH', 'Intervenção no neurodesenvolvimento, com base em ABA.', 'o-que-e-aba'],
                     ['mente', 'Avaliação neuropsicológica', 'Atenção, memória e funções executivas.', 'o-que-e-neuropsicologia'],
-                    ['atendimento-presencial', 'Onde atendo', 'Online, consultório, domicílio e escola.', 'atendimento-psicologico'],
+                    ['atendimento-presencial', 'Onde atendo', 'Online, consultório, domiciliar e escola.', 'atendimento-psicologico'],
                 ] as [$icone, $titulo, $texto, $destino])
                     <li>
                         <a href="{{ route('paginas.'.$destino) }}" class="group flex h-full gap-5 rounded-marca border border-borda p-6 transition-colors hover:border-salvia">
                             <x-bloco-icone :nome="$icone" :tom="$loop->index" />
                             <span>
-                                <span class="block font-display text-xl leading-7 font-semibold">{{ $titulo }}</span>
-                                <span class="mt-1 block text-[15px] leading-6 text-texto-suave">{{ $texto }}</span>
+                                <span class="block font-display text-xl leading-7 font-semibold">{{ __($titulo) }}</span>
+                                <span class="mt-1 block text-[15px] leading-6 text-texto-suave">{{ __($texto) }}</span>
                             </span>
                         </a>
                     </li>
@@ -136,8 +136,8 @@
         <div class="conteudo">
             <div class="max-w-2xl">
                 <p class="rotulo">Portugal e Brasil</p>
-                <h2 class="titulo-secao mt-4">Em Portugal, no Brasil ou onde você estiver</h2>
-                <p class="corpo-grande mt-4">Sessões em português, com horários combinados no seu fuso. A distância não precisa ser um obstáculo para se cuidar.</p>
+                <h2 class="titulo-secao mt-4">{{ __('Em Portugal, no Brasil ou onde você estiver') }}</h2>
+                <p class="corpo-grande mt-4">{{ __('Sessões em português, com horários combinados no seu fuso. A distância não precisa ser um obstáculo para se cuidar.') }}</p>
             </div>
             <div class="mt-12 grid gap-6 lg:grid-cols-3">
                 @foreach (config('site.paises') as $pais)
@@ -147,14 +147,14 @@
                             <span class="font-display text-5xl leading-none font-semibold text-salvia" aria-hidden="true">{{ $pais['codigo'] }}</span>
                         </div>
                         <h3 class="mt-6 font-display text-[22px] leading-[30px] font-semibold">{{ $pais['titulo'] }}</h3>
-                        <p class="mt-3 text-texto-suave">{{ $pais['texto'] }}</p>
+                        <p class="mt-3 text-texto-suave">{{ __($pais['texto']) }}</p>
                     </article>
                 @endforeach
                 <article class="rounded-marca bg-white p-8 sm:p-10">
                     <x-bloco-icone nome="atendimento-online" :tom="0" />
                     <h3 class="mt-6 font-display text-[22px] leading-[30px] font-semibold">Psicoterapia em português, sem fronteiras</h3>
-                    <p class="mt-3 text-texto-suave">A terapia pode chegar até você, onde quer que esteja. Por videochamada, ofereço acompanhamento psicológico na sua língua materna, com o mesmo cuidado, acolhimento e sigilo de um atendimento presencial.</p>
-                    <p class="mt-3 text-texto-suave">Porque estar longe de casa não significa precisar enfrentar tudo sozinho.</p>
+                    <p class="mt-3 text-texto-suave">{{ __('A terapia pode chegar até você, onde quer que esteja. Por videochamada, ofereço acompanhamento psicológico na sua língua materna, com o mesmo cuidado, acolhimento e sigilo de um atendimento presencial.') }}</p>
+                    <p class="mt-3 text-texto-suave">{{ __('Porque estar longe de casa não significa precisar enfrentar tudo sozinho.') }}</p>
                 </article>
             </div>
             <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[15px] text-texto-suave">
@@ -169,17 +169,17 @@
     <section id="temas" class="secao bg-white">
         <div class="conteudo">
             <div class="max-w-2xl">
-                <p class="rotulo">Temas que atendo</p>
-                <h2 class="titulo-secao mt-4">Como posso te ajudar</h2>
-                <p class="corpo-grande mt-4">Não existe motivo pequeno para procurar ajuda. Conheça alguns dos temas com que trabalho.</p>
+                <p class="rotulo">{{ __('Temas que atendo') }}</p>
+                <h2 class="titulo-secao mt-4">{{ __('Como posso te ajudar') }}</h2>
+                <p class="corpo-grande mt-4">{{ __('Não existe motivo pequeno para procurar ajuda. Conheça alguns dos temas com os quais trabalho.') }}</p>
             </div>
             <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach (config('site.temas') as $tema)
                     <li>
                         <a href="{{ route('paginas.'.$tema['pagina']) }}" class="group flex h-full flex-col rounded-marca border border-borda bg-white p-7 transition-colors hover:border-salvia">
                             <x-bloco-icone :nome="$tema['icone']" :tom="$loop->index" />
-                            <h3 class="mt-5 font-display text-[22px] leading-[30px] font-semibold">{{ $tema['titulo'] }}</h3>
-                            <p class="mt-2 text-[15px] leading-6 text-texto-suave">{{ $tema['texto'] }}</p>
+                            <h3 class="mt-5 font-display text-[22px] leading-[30px] font-semibold">{{ __($tema['titulo']) }}</h3>
+                            <p class="mt-2 text-[15px] leading-6 text-texto-suave">{{ __($tema['texto']) }}</p>
                             <span class="mt-auto flex items-center gap-1.5 pt-4 text-[15px] font-bold text-salvia-escuro">Saiba mais <x-icone nome="seta-direita" class="size-4 transition-transform group-hover:translate-x-1" /></span>
                         </a>
                     </li>
@@ -197,19 +197,19 @@
             <div class="max-w-2xl">
                 <p class="rotulo">Como funciona</p>
                 <h2 class="titulo-secao mt-4">Começar é mais simples do que parece</h2>
-                <p class="corpo-grande mt-4">Todo o contato é feito pelo WhatsApp, sem formulários e sem cadastro.</p>
+                <p class="corpo-grande mt-4">{{ __('Todo o contato é feito pelo WhatsApp, sem formulários e sem cadastro.') }}</p>
             </div>
             <ol class="mt-12 grid gap-6 md:grid-cols-3">
                 @foreach (config('site.etapas') as $etapa)
                     <li class="rounded-marca border border-borda bg-white p-8">
                         <span class="flex size-11 items-center justify-center rounded-full bg-lavanda-claro font-display text-xl font-semibold text-lavanda-escuro">{{ $loop->iteration }}</span>
-                        <h3 class="mt-6 font-display text-[22px] leading-[30px] font-semibold">{{ $etapa['titulo'] }}</h3>
-                        <p class="mt-3 text-base leading-[26px] text-texto-suave">{{ $etapa['texto'] }}</p>
+                        <h3 class="mt-6 font-display text-[22px] leading-[30px] font-semibold">{{ __($etapa['titulo']) }}</h3>
+                        <p class="mt-3 text-base leading-[26px] text-texto-suave">{{ __($etapa['texto']) }}</p>
                     </li>
                 @endforeach
             </ol>
             <div class="mt-10">
-                <x-botao-whatsapp texto="Mandar mensagem agora" />
+                <x-botao-whatsapp :texto="__('Mandar mensagem agora')" />
             </div>
         </div>
     </section>
@@ -220,16 +220,16 @@
             <div>
                 <p class="rotulo">Dúvidas frequentes</p>
                 <h2 class="titulo-secao mt-4">Perguntas que muita gente faz antes de começar</h2>
-                <p class="corpo-grande mt-4">Ficou alguma dúvida? Pode perguntar pelo WhatsApp, sem compromisso.</p>
+                <p class="corpo-grande mt-4">{{ __('Ficou alguma dúvida? Pode perguntar pelo WhatsApp, sem compromisso.') }}</p>
             </div>
             <div class="divide-y divide-borda rounded-marca border border-borda bg-white">
                 @foreach (config('site.duvidas') as $duvida)
                     <details class="group p-6 sm:px-8" @if ($loop->first) open @endif>
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-bold [&::-webkit-details-marker]:hidden">
-                            <h3>{{ $duvida['pergunta'] }}</h3>
+                            <h3>{{ __($duvida['pergunta']) }}</h3>
                             <x-icone nome="mais" class="size-5 text-salvia-escuro transition-transform group-open:rotate-45" />
                         </summary>
-                        <p class="mt-4 text-texto-suave">{{ $duvida['resposta'] }}</p>
+                        <p class="mt-4 text-texto-suave">{{ __($duvida['resposta']) }}</p>
                     </details>
                 @endforeach
             </div>
@@ -245,7 +245,7 @@
                 <h2 class="relative mx-auto max-w-2xl font-display text-[30px] leading-10 font-medium text-balance sm:text-4xl sm:leading-[46px]">
                     Quando estiver pronto, <em class="font-normal">estou aqui</em> para ouvir.
                 </h2>
-                <p class="relative mx-auto mt-5 max-w-xl text-lg leading-[30px] text-white/85">Mande uma mensagem e combinamos a primeira conversa.</p>
+                <p class="relative mx-auto mt-5 max-w-xl text-lg leading-[30px] text-white/85">{{ __('Mande uma mensagem e combinamos a primeira conversa.') }}</p>
                 <a href="{{ \App\Support\Site::whatsappUrl() }}" target="_blank" rel="noopener" class="relative mt-9 inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 font-bold text-salvia-escuro transition-colors hover:bg-creme">
                     <x-icone nome="whatsapp-conversa" class="size-5" />
                     Conversar no WhatsApp

@@ -25,7 +25,7 @@
 
     <h2>Outros temas da Psicologia</h2>
     <ul>
-        @foreach (collect(config('paginas'))->where('grupo', 'psicologia')->except($slug) as $outroSlug => $outraPagina)
+        @foreach (\App\Support\Site::paginas()->where('grupo', 'psicologia')->except($slug) as $outroSlug => $outraPagina)
             <li><a href="{{ route('paginas.'.$outroSlug) }}">{{ $outraPagina['menu'] }}</a></li>
         @endforeach
     </ul>

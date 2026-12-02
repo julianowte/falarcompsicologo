@@ -1,6 +1,6 @@
 @props([
     'titulo',
-    'descricao' => config('site.descricao'),
+    'descricao' => __(config('site.descricao')),
     'canonica' => url()->current(),
     'indexar' => true,
     'grafo' => [],
@@ -14,14 +14,15 @@
         '@context' => 'https://schema.org',
         '@graph' => array_merge(\App\Support\Site::grafoBase(), $grafo),
     ];
-    $paginas = collect(config('paginas'));
+    $paginas = \App\Support\Site::paginas();
     $paginasErik = $paginas->where('grupo', 'erik');
     $paginasPsicologia = $paginas->where('grupo', 'psicologia');
     $rotaAtual = request()->route()?->getName();
+    $idioma = app()->getLocale();
 @endphp
 
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="{{ \App\Support\Site::idiomaHtml() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,8 +37,8 @@
             $esquemaDoSite = parse_url(config('app.url'), PHP_URL_SCHEME) ?? 'https';
             $dominioPadrao = parse_url(config('app.url'), PHP_URL_HOST);
         @endphp
-        @foreach (config('site.dominios') as $dominio => $idioma)
-            <link rel="alternate" hreflang="{{ $idioma }}" href="{{ $esquemaDoSite.'://'.$dominio.$caminhoAtual }}">
+        @foreach (config('site.dominios') as $dominio => $idiomaDoDominio)
+            <link rel="alternate" hreflang="{{ $idiomaDoDominio }}" href="{{ $esquemaDoSite.'://'.$dominio.$caminhoAtual }}">
         @endforeach
         <link rel="alternate" hreflang="x-default" href="{{ $esquemaDoSite.'://'.$dominioPadrao.$caminhoAtual }}">
     @endif
@@ -46,8 +47,8 @@
     {{-- Compartilhamento (WhatsApp, Facebook, LinkedIn, X): cartão com o ícone da marca --}}
     <meta property="og:type" content="{{ $tipoOpenGraph }}">
     <meta property="og:site_name" content="{{ config('site.nome') }}">
-    <meta property="og:locale" content="pt_PT">
-    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:locale" content="{{ $idioma }}">
+    <meta property="og:locale:alternate" content="{{ $idioma === 'pt_PT' ? 'pt_BR' : 'pt_PT' }}">
     <meta property="og:title" content="{{ $titulo }}">
     <meta property="og:description" content="{{ $descricao }}">
     <meta property="og:url" content="{{ $canonica ?: url()->current() }}">
@@ -75,7 +76,7 @@
     <script type="application/ld+json">{!! json_encode($dadosEstruturados, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 </head>
 <body>
-    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-bold">Pular para o conteúdo</a>
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-bold">{{ __('Pular para o conteúdo') }}</a>
 
     <header class="sticky top-0 z-40 border-b border-borda bg-creme/95 backdrop-blur">
         <div class="conteudo flex h-20 items-center justify-between gap-6">
@@ -85,7 +86,7 @@
 
             <nav class="hidden items-center gap-7 lg:flex" aria-label="Principal">
                 @foreach ($paginasErik as $slug => $pagina)
-                    <a href="{{ route('paginas.'.$slug) }}" @if ($rotaAtual === 'paginas.'.$slug) aria-current="page" @endif class="text-[15px] font-semibold text-tinta/80 transition-colors hover:text-salvia-escuro aria-[current=page]:text-salvia-escuro">{{ $slug === 'atendimento-psicologico' ? 'Atendimento' : $pagina['menu'] }}</a>
+                    <a href="{{ route('paginas.'.$slug) }}" @if ($rotaAtual === 'paginas.'.$slug) aria-current="page" @endif class="text-[15px] font-semibold text-tinta/80 transition-colors hover:text-salvia-escuro aria-[current=page]:text-salvia-escuro">{{ $slug === 'atendimento-psicologico' ? __('Atendimento') : $pagina['menu'] }}</a>
                 @endforeach
 
                 {{-- Submenu Psicologia: os links ficam sempre no HTML (rastreáveis); só a exibição muda --}}
@@ -118,7 +119,7 @@
             </button>
         </div>
 
-        <nav id="menu-celular" class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-borda bg-creme lg:hidden" aria-label="Principal no celular" hidden data-menu-painel>
+        <nav id="menu-celular" class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-borda bg-creme lg:hidden" aria-label="{{ __('Principal no celular') }}" hidden data-menu-painel>
             <div class="conteudo py-4">
                 <ul>
                     @foreach ($paginasErik as $slug => $pagina)
@@ -150,7 +151,7 @@
         <div class="conteudo grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
             <div class="lg:col-span-4">
                 <img src="{{ asset('assets/marca/fcp-logo-horizontal-negativa.svg') }}" alt="Falar com Psicólogo" width="172" height="45" loading="lazy" class="h-[45px] w-auto">
-                <p class="mt-6 max-w-sm text-[15px] leading-6">Psicologia e neuropsicologia em português, para quem vive em Portugal, no Brasil ou no exterior.</p>
+                <p class="mt-6 max-w-sm text-[15px] leading-6">{{ __('Psicologia e neuropsicologia em português, para quem vive em Portugal, no Brasil ou no exterior.') }}</p>
                 <p class="mt-6 text-sm leading-[22px]">
                     <strong class="font-bold text-white">{{ config('site.psicologo.nome_completo') }}</strong><br>
                     {{ config('site.psicologo.titulo') }}<br>
@@ -174,10 +175,10 @@
             </nav>
 
             <div class="md:col-span-2 lg:col-span-4">
-                <p class="rotulo !text-salvia">Contato</p>
+                <p class="rotulo !text-salvia">{{ __('Contato') }}</p>
                 <a href="{{ \App\Support\Site::whatsappUrl() }}" target="_blank" rel="noopener" class="mt-5 flex items-center gap-3 text-[15px] transition-colors hover:text-white">
                     <x-icone nome="whatsapp-conversa" class="size-5 text-salvia" />
-                    Atendimento somente pelo WhatsApp
+                    {{ __('Atendimento somente pelo WhatsApp') }}
                 </a>
                 <div class="mt-8 flex gap-4 rounded-marca bg-white/5 p-5">
                     <x-icone nome="telefone" class="mt-0.5 size-5 text-lavanda" />

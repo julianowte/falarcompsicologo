@@ -10,14 +10,14 @@
 
     <p>Ao longo da minha trajetória, tenho procurado compreender cada pessoa de forma individualizada, considerando a sua história, as suas características e o contexto em que está inserida. O meu trabalho é orientado pela ciência, pela escuta ativa e pela construção de estratégias que promovam saúde psicológica, autonomia e qualidade de vida.</p>
 
-    <p>Atendo pessoas de diferentes idades e contextos, com especial atenção às <a href="{{ route('paginas.neurodivergencia') }}">perturbações do neurodesenvolvimento</a>, <a href="{{ route('paginas.ansiedade') }}">ansiedade</a>, <a href="{{ route('paginas.depressao') }}">depressão</a> e dificuldades nos <a href="{{ route('paginas.outros-temas') }}">relacionamentos interpessoais e conjugais</a>.</p>
+    <p>Acompanho pessoas de diferentes idades e contextos, com especial atenção às <a href="{{ route('paginas.neurodivergencia') }}">perturbações do neurodesenvolvimento</a>, <a href="{{ route('paginas.ansiedade') }}">ansiedade</a>, <a href="{{ route('paginas.depressao') }}">depressão</a> e dificuldades nos <a href="{{ route('paginas.outros-temas') }}">relacionamentos interpessoais e conjugais</a>.</p>
 
     <blockquote>Acredito que cada pessoa possui uma história única e que o acompanhamento psicológico deve respeitar essa singularidade, ajudando-a a desenvolver recursos para enfrentar desafios, construir relações mais saudáveis e alcançar uma vida mais equilibrada e funcional.</blockquote>
 
     <h2>Formação académica</h2>
     <ul>
         @foreach (config('site.psicologo.formacao') as $formacao)
-            <li><strong>{{ $formacao['curso'] }}</strong> · {{ $formacao['instituicao'] }} ({{ $formacao['pais'] }})</li>
+            <li><strong>{{ __($formacao['curso']) }}</strong> · {{ $formacao['instituicao'] }} ({{ $formacao['pais'] }})</li>
         @endforeach
         <li><strong>Membro efetivo da Ordem dos Psicólogos Portugueses</strong> · {{ config('site.psicologo.registro') }}</li>
     </ul>

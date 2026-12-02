@@ -40,10 +40,10 @@
             </tbody>
         </table>
     </div>
-    <p>Nos atendimentos ao domicílio e em contexto escolar, quando pertinente e autorizado, poderá existir articulação com familiares, cuidadores, professores e outros profissionais envolvidos no acompanhamento.</p>
+    <p>O atendimento presencial (em consultório, ao domicílio ou em contexto escolar) é realizado em Portugal. Nos atendimentos ao domicílio e em contexto escolar, quando pertinente e autorizado, poderá existir articulação com familiares, cuidadores, professores e outros profissionais envolvidos no acompanhamento.</p>
 
     <div class="destaque">
         <h3>Como marcar</h3>
-        <p>O contacto e a marcação são feitos apenas pelo WhatsApp. Envie uma mensagem a contar, do seu jeito, o que procura: indico a modalidade mais adequada, os horários disponíveis (no fuso de Portugal ou do Brasil) e os valores.</p>
+        <p>O contacto e a marcação são feitos apenas pelo WhatsApp. Envie uma mensagem a contar, à sua maneira, o que procura: indico a modalidade mais adequada, os horários disponíveis (no fuso de Portugal ou do Brasil) e os valores.</p>
     </div>
 </x-layouts.artigo>

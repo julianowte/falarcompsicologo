@@ -1,47 +1,51 @@
-@php($psicologo = config('site.psicologo'))
+@php
+    $psicologo = config('site.psicologo');
+    $titulo = mb_strtolower($psicologo['titulo']);
+@endphp
 # {{ config('site.nome') }} · {{ $psicologo['nome_publico'] }}, {{ $psicologo['titulo'] }}
 
-> {{ config('site.descricao') }}
+> {{ __(config('site.descricao')) }}
 
-{{ config('site.nome') }} é o site de {{ $psicologo['nome_completo'] }} ({{ $psicologo['nome_publico'] }}), {{ mb_strtolower($psicologo['titulo']) }}, membro efetivo da {{ $psicologo['registro_entidade'] }} ({{ $psicologo['registro'] }}). Acompanha pessoas de diferentes idades que vivem em Portugal e no Brasil, e também brasileiros e portugueses no exterior, em português. O contacto e o agendamento acontecem somente pelo WhatsApp.
+{{ config('site.nome') }} é o site de {{ $psicologo['nome_completo'] }} ({{ $psicologo['nome_publico'] }}), {{ $titulo }}, membro efetivo da {{ $psicologo['registro_entidade'] }} ({{ $psicologo['registro'] }}). {{ __('Acompanha pessoas de diferentes idades que vivem em Portugal e no Brasil, e também brasileiros e portugueses no exterior, em português.') }} {{ __('O contato e o agendamento acontecem somente pelo WhatsApp.') }}
 
-## Fatos
+## {{ __('Fatos') }}
 
-- Profissional: {{ $psicologo['nome_completo'] }} ({{ $psicologo['nome_publico'] }}), {{ mb_strtolower($psicologo['titulo']) }}
-- Registro: {{ $psicologo['registro'] }} ({{ $psicologo['registro_entidade'] }}), membro efetivo
+- Profissional: {{ $psicologo['nome_completo'] }} ({{ $psicologo['nome_publico'] }}), {{ $titulo }}
+- {{ __('Registro') }}: {{ $psicologo['registro'] }} ({{ $psicologo['registro_entidade'] }}), membro efetivo
 @foreach ($psicologo['formacao'] as $formacao)
-- Formação: {{ $formacao['curso'] }}, {{ $formacao['instituicao'] }} ({{ $formacao['pais'] }})
+- Formação: {{ __($formacao['curso']) }}, {{ $formacao['instituicao'] }} ({{ $formacao['pais'] }})
 @endforeach
 - Abordagem principal: Terapia Cognitivo-Comportamental (TCC)
-- Áreas: {{ implode(', ', $psicologo['areas']) }}
+- Áreas: {{ implode(', ', \App\Support\Site::areas()) }}
 - Público: pessoas de diferentes idades, incluindo crianças, adolescentes e adultos
-- Países atendidos: Portugal e Brasil (e brasileiros e portugueses no exterior)
-- Modalidades: online (videochamada), consultório, domicílio e contexto escolar
+- {{ __('Países atendidos: Portugal e Brasil (e brasileiros e portugueses no exterior)') }}
+- {{ __('Modalidades: online (videochamada), consultório, domiciliar e escola') }}
 - Fuso horário: sessões combinadas no horário de Lisboa ou de Brasília
 - Valores: em euros ou em reais, informados pelo WhatsApp
 - Duração da sessão: cerca de 50 minutos
-- Contato e agendamento: somente pelo WhatsApp ({{ $whatsappUrl }})
+- {{ __('Contato e agendamento: somente pelo WhatsApp') }} ({{ $whatsappUrl }})
 - Site: {{ route('inicio') }}
+- {{ __('Idioma desta versão') }}: {{ \App\Support\Site::idiomaHtml() }}
 
 ## Páginas
 
 - [Início]({{ route('inicio') }}): apresentação, temas, como funciona e dúvidas frequentes
-@foreach (config('paginas') as $slug => $pagina)
+@foreach (\App\Support\Site::paginas() as $slug => $pagina)
 - [{{ $pagina['menu'] }}]({{ route('paginas.'.$slug) }}): {{ $pagina['descricao'] }}
 @endforeach
 - [Política de privacidade]({{ route('privacidade') }})
 
-## Como começar
+## {{ __('Como começar') }}
 
 @foreach (config('site.etapas') as $etapa)
-{{ $loop->iteration }}. {{ $etapa['titulo'] }}: {{ $etapa['texto'] }}
+{{ $loop->iteration }}. {{ __($etapa['titulo']) }}: {{ __($etapa['texto']) }}
 @endforeach
 
 ## Dúvidas frequentes
 
 @foreach (config('site.duvidas') as $duvida)
-### {{ $duvida['pergunta'] }}
+### {{ __($duvida['pergunta']) }}
 
-{{ $duvida['resposta'] }}
+{{ __($duvida['resposta']) }}
 
 @endforeach

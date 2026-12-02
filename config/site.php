@@ -10,6 +10,9 @@ return [
     | Tudo o que aparece no site, nos metadados de SEO, no JSON-LD e no
     | llms.txt sai daqui, para que as informações fiquem sempre iguais.
     |
+    | Os textos estão em português do Brasil (idioma padrão); a versão de
+    | Portugal de cada um fica em lang/pt_PT.json.
+    |
     */
 
     'nome' => 'Falar com Psicólogo',
@@ -32,11 +35,11 @@ return [
         'nome_publico' => 'Erik Felizardo',
         'titulo' => 'Psicólogo e Neuropsicólogo',
         'formacao' => [
-            ['curso' => 'Licenciatura em Psicologia', 'instituicao' => 'Universidade Nove de Julho (UNINOVE)', 'pais' => 'Brasil'],
+            ['curso' => 'Graduação em Psicologia', 'instituicao' => 'Universidade Nove de Julho (UNINOVE)', 'pais' => 'Brasil'],
             ['curso' => 'Mestrado em Neuropsicologia', 'instituicao' => 'Universidade Católica Portuguesa', 'pais' => 'Portugal'],
             ['curso' => 'Grau de Mestre em Psicologia (reconhecimento)', 'instituicao' => 'Universidade do Minho', 'pais' => 'Portugal'],
         ],
-        'areas' => ['Terapia Cognitivo-Comportamental', 'Neuropsicologia', 'Avaliação neuropsicológica', 'Perturbações do neurodesenvolvimento', 'Autismo', 'PHDA / TDAH', 'Análise do Comportamento Aplicada (ABA)', 'Ansiedade', 'Depressão', 'Relacionamentos interpessoais e conjugais'],
+        'areas' => ['Terapia Cognitivo-Comportamental', 'Neuropsicologia', 'Avaliação neuropsicológica', 'Transtornos do neurodesenvolvimento', 'Autismo', 'TDAH', 'Análise do Comportamento Aplicada (ABA)', 'Ansiedade', 'Depressão', 'Relacionamentos interpessoais e conjugais'],
     ],
 
     'whatsapp' => [
@@ -57,7 +60,7 @@ return [
             'nome' => 'Portugal',
             'codigo' => 'PT',
             'titulo' => 'Para quem vive em Portugal',
-            'texto' => 'Portugueses e brasileiros que moram em Portugal, com sessões em horário de Lisboa. Para quem chegou há pouco, um espaço para falar da adaptação, da saudade e dos recomeços.',
+            'texto' => 'Portugueses e brasileiros que moram em Portugal, com sessões no horário de Lisboa. Para quem chegou há pouco, um espaço para falar da adaptação, da saudade e dos recomeços.',
             'linhas_de_apoio' => [
                 ['nome' => 'SNS 24', 'numero' => '808 24 24 24', 'detalhe' => 'aconselhamento psicológico'],
                 ['nome' => 'Emergência', 'numero' => '112', 'detalhe' => ''],
@@ -80,7 +83,7 @@ return [
     'temas' => [
         ['icone' => 'ansiedade', 'titulo' => 'Ansiedade', 'texto' => 'Preocupação constante, aperto no peito, pensamentos que não param.', 'pagina' => 'ansiedade'],
         ['icone' => 'depressao', 'titulo' => 'Depressão', 'texto' => 'Quando falta energia, vontade ou sentido, por muito tempo.', 'pagina' => 'depressao'],
-        ['icone' => 'estresse', 'titulo' => 'TDAH / PHDA', 'texto' => 'Desatenção, agitação e impulsividade, em crianças e em adultos.', 'pagina' => 'tdah-phda'],
+        ['icone' => 'estresse', 'titulo' => 'TDAH', 'texto' => 'Desatenção, agitação e impulsividade, em crianças e em adultos.', 'pagina' => 'tdah-phda'],
         ['icone' => 'criancas-adolescentes', 'titulo' => 'Autismo', 'texto' => 'Intervenção individualizada para comunicação, autonomia e regulação.', 'pagina' => 'o-que-e-autismo-segundo-o-dsm'],
         ['icone' => 'mente', 'titulo' => 'Avaliação neuropsicológica', 'texto' => 'Atenção, memória, linguagem e funções executivas avaliadas a fundo.', 'pagina' => 'o-que-e-neuropsicologia'],
         ['icone' => 'relacionamentos', 'titulo' => 'Relacionamentos', 'texto' => 'Dificuldades interpessoais e conjugais e padrões que se repetem.', 'pagina' => 'outros-temas'],
@@ -98,8 +101,8 @@ return [
         ['pergunta' => 'Como faço para agendar uma sessão?', 'resposta' => 'O agendamento é feito somente pelo WhatsApp. Clique em qualquer botão "Conversar no WhatsApp" deste site, mande uma mensagem e combinamos o melhor horário para você.'],
         ['pergunta' => 'Você atende quem mora fora de Portugal e do Brasil?', 'resposta' => 'Sim! Atendo pessoas de diferentes países que falam português, incluindo brasileiros, portugueses e outros falantes da língua portuguesa espalhados pelo mundo. As sessões online são realizadas por videochamada, em português. Também ofereço atendimento presencial em Portugal.'],
         ['pergunta' => 'Como funciona a diferença de fuso horário?', 'resposta' => 'Portugal está 3 ou 4 horas à frente de Brasília, conforme a época do ano. Os horários são sempre combinados pelo WhatsApp já no seu fuso, para não haver confusão.'],
-        ['pergunta' => 'O atendimento é online ou presencial?', 'resposta' => 'As duas modalidades estão disponíveis. O atendimento online é realizado por videochamada, em português, de onde você estiver no mundo. O atendimento presencial é realizado exclusivamente em Portugal, podendo ocorrer em consultório, ao domicílio ou em contexto escolar. A modalidade é combinada previamente pelo WhatsApp, de acordo com as suas necessidades.'],
-        ['pergunta' => 'Atende crianças e adolescentes?', 'resposta' => 'Sim. Acompanho pessoas de diferentes idades, incluindo crianças e adolescentes, sobretudo na intervenção no neurodesenvolvimento (autismo e PHDA) e na avaliação neuropsicológica, com articulação com a família e a escola quando pertinente.'],
+        ['pergunta' => 'O atendimento é online ou presencial?', 'resposta' => 'As duas modalidades estão disponíveis. O atendimento online é feito por videochamada, em português, de onde você estiver no mundo. O atendimento presencial acontece exclusivamente em Portugal, em consultório, domiciliar ou na escola. A modalidade é combinada antes pelo WhatsApp, de acordo com as suas necessidades.'],
+        ['pergunta' => 'Atende crianças e adolescentes?', 'resposta' => 'Sim. Acompanho pessoas de diferentes idades, incluindo crianças e adolescentes, principalmente na intervenção no neurodesenvolvimento (autismo e TDAH) e na avaliação neuropsicológica, em parceria com a família e a escola quando faz sentido.'],
         ['pergunta' => 'Quanto tempo dura cada sessão?', 'resposta' => 'Cada sessão dura cerca de 50 minutos. A frequência mais comum é semanal, mas ela é combinada com você.'],
         ['pergunta' => 'O que eu falo na sessão fica em sigilo?', 'resposta' => 'Sim. O sigilo é um dever ético do psicólogo, previsto no Código Deontológico da Ordem dos Psicólogos Portugueses. O que você conta fica entre nós.'],
         ['pergunta' => 'Preciso estar muito mal para procurar terapia?', 'resposta' => 'Não. A terapia ajuda em momentos difíceis, mas também é um espaço para se conhecer melhor, organizar ideias e cuidar da saúde emocional antes que o peso aumente.'],
