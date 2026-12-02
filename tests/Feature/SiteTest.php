@@ -105,4 +105,37 @@ class SiteTest extends TestCase
             ->assertMovedPermanently()
             ->assertRedirect('https://falarcompsicologo.com.br/politica-de-privacidade');
     }
+
+    public function test_em_producao_o_dominio_pt_nao_redireciona_para_o_com_br(): void
+    {
+        $this->app['env'] = 'production';
+        config(['app.url' => 'https://falarcompsicologo.com.br']);
+
+        $this->get('https://falarcompsicologo.pt/politica-de-privacidade')
+            ->assertOk()
+            ->assertSee('<link rel="canonical" href="https://falarcompsicologo.pt/politica-de-privacidade">', false)
+            ->assertSee('<link rel="alternate" hreflang="pt-PT" href="https://falarcompsicologo.pt/politica-de-privacidade">', false)
+            ->assertSee('<link rel="alternate" hreflang="pt-BR" href="https://falarcompsicologo.com.br/politica-de-privacidade">', false)
+            ->assertSee('<link rel="alternate" hreflang="x-default" href="https://falarcompsicologo.com.br/politica-de-privacidade">', false);
+    }
+
+    public function test_em_producao_www_do_dominio_pt_vai_para_o_dominio_pt_com_https(): void
+    {
+        $this->app['env'] = 'production';
+        config(['app.url' => 'https://falarcompsicologo.com.br']);
+
+        $this->get('http://www.falarcompsicologo.pt/')
+            ->assertMovedPermanently()
+            ->assertRedirect('https://falarcompsicologo.pt/');
+    }
+
+    public function test_em_producao_dominio_desconhecido_vai_para_o_dominio_padrao(): void
+    {
+        $this->app['env'] = 'production';
+        config(['app.url' => 'https://falarcompsicologo.com.br']);
+
+        $this->get('https://outro-dominio.com/')
+            ->assertMovedPermanently()
+            ->assertRedirect('https://falarcompsicologo.com.br/');
+    }
 }

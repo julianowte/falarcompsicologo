@@ -14,6 +14,15 @@ return [
 
     'nome' => 'Falar com Psicólogo',
 
+    /*
+    | Domínios que servem o site, cada um com o seu idioma (hreflang). Nenhum
+    | deles redireciona para o outro: o domínio do APP_URL é o x-default.
+    */
+    'dominios' => [
+        'falarcompsicologo.com.br' => 'pt-BR',
+        'falarcompsicologo.pt' => 'pt-PT',
+    ],
+
     'psicologo' => [
         'nome' => env('SITE_PSICOLOGO_NOME', 'Erik'),
         'nome_completo' => env('SITE_PSICOLOGO_NOME_COMPLETO', 'Erik dos Santos Felizardo'),

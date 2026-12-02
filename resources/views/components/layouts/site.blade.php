@@ -31,6 +31,15 @@
     <meta name="author" content="Psicólogo {{ config('site.psicologo.nome_completo') }} · {{ config('site.psicologo.registro') }}">
     @if ($canonica)
         <link rel="canonical" href="{{ $canonica }}">
+        @php
+            $caminhoAtual = request()->path() === '/' ? '' : '/'.request()->path();
+            $esquemaDoSite = parse_url(config('app.url'), PHP_URL_SCHEME) ?? 'https';
+            $dominioPadrao = parse_url(config('app.url'), PHP_URL_HOST);
+        @endphp
+        @foreach (config('site.dominios') as $dominio => $idioma)
+            <link rel="alternate" hreflang="{{ $idioma }}" href="{{ $esquemaDoSite.'://'.$dominio.$caminhoAtual }}">
+        @endforeach
+        <link rel="alternate" hreflang="x-default" href="{{ $esquemaDoSite.'://'.$dominioPadrao.$caminhoAtual }}">
     @endif
     <link rel="alternate" type="text/plain" title="llms.txt" href="{{ route('llms') }}">
 
